@@ -14,7 +14,6 @@ function Login() {
     e.preventDefault();
 
     if (
-      registerdata &&
       email === registerdata.email && password === registerdata.password
     ) {
       alert("Login Successful!");
@@ -22,12 +21,14 @@ function Login() {
       console.log("Owner Login Successful");
       console.log("Email:", email);
 
-      navigate("/dashboard");
+     
+    navigate("/dashboard",{
+      state: {email,password}
+    });
     } else {
       alert("Invalid Email or Password");
     }
   };
-
   return (
     <div className="login-container">
       <form className="login-form" onSubmit={handleLogin}>
@@ -35,28 +36,17 @@ function Login() {
         <h2>Gym Management System</h2>
         <h3>Owner Login</h3>
 
-        <input
-          type="email"
-          placeholder="Enter Owner Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+        <input type="email" placeholder="Enter Owner Email" value={email} onChange={(e) => setEmail(e.target.value)}
           required
         />
 
-        <input
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          minLength={8}
+        <input type="password" placeholder="Enter Password" value={password} onChange={(e) => setPassword(e.target.value)}
           required
         />
-
         <button type="submit">Login</button>
 
       </form>
     </div>
   );
 }
-
 export default Login;

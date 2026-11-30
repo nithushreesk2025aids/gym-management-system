@@ -36,11 +36,11 @@ function Login() {
         <h2>Gym Management System</h2>
         <h3>Owner Login</h3>
 
-        <input type="email" placeholder="Enter Owner Email" value={email} onChange={(e) => setEmail(e.target.value)}
+        <input type="email" placeholder="Enter Owner Email." value={email} onChange={(e) => setEmail(e.target.value)}
           required
         />
 
-        <input type="password" placeholder="Enter Password" value={password} onChange={(e) => setPassword(e.target.value)}
+        <input type="password" placeholder="Enter Password." value={password} onChange={(e) => setPassword(e.target.value)}
           required
         />
         <button type="submit">Login</button>

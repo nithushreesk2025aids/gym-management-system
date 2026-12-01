@@ -43,10 +43,10 @@ function Register() {
       >
         <h2>Gym Owner Registration</h2>
 
-        <input type="email" placeholder="Enter Email" {...register("email")} />
+        <input type="email" placeholder="Enter Email." {...register("email")} />
         <p className="error">{errors.email?.message}</p>
 
-        <input type="password" placeholder="Enter Password" {...register("password")} />
+        <input type="password" placeholder="Enter Password." {...register("password")} />
         <p className="error">{errors.password?.message}</p>
 
         <button type="submit">Register</button>

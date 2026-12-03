@@ -13,6 +13,7 @@ function Dashboard() {
         console.log(userData);
     },[])
     const checkendpoint = async () =>{
+      const token = localStorage.getItem("token")
       const response = await API.get("/api/get");
       console.log(response.data);
     }

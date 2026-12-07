@@ -2,12 +2,17 @@
 const express = require("express")
 const router = express.Router();
 
-const {getuserbyId} = require("../controller/userController")
+const {getusers,getuserbyId,updateuserprofile} = require("../controller/userController")
 const authmiddleware = require("../middleware/authmiddleware");
-
+const authorizedrole = require("../middleware/rolemiddleware");
+router.get("/getusers",
+    authmiddleware,
+    authorizedrole("admin"),
+    getusers
+);
 router.get("/getuserbyid",
     authmiddleware,
     getuserbyId
 );
-
+router.patch("/updateuser",authmiddleware,updateuserprofile)
 module.exports = router;

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../components/api";
+import {jwtDecode} from "jwt-decode";
 import "../App.css";
 
 function Login() {
@@ -27,14 +28,27 @@ function Login() {
     try{
       const response = await API.post("api/auth/login",logindata)
       if(response.data.success===true){
-        localStorage.setItem("token",response.data.token)
+    localStorage.setItem("token",response.data.token);
+
+    const decode = jwtDecode(response.data.token);
+    console.log(decode);
+
+    if(decode.role === "admin"){
         alert("login successful");
-        navigate("/dashboard",{state :response.data.message})
-      }
-    }catch(error){
-      console.log(error)
+        navigate("/adminlayout/dashboard", {
+            state: response.data.user
+        });
+    } else {
+        alert("login successful");
+        navigate("/dashboard", {
+            state: response.data.user
+        });
     }
-  }
+}
+ } catch(error) {
+    console.log(error.response?.data);
+}
+}
 
   return (
     <div className="login-container">

@@ -10,7 +10,11 @@ import Trainers from "./pages/trainers";
 import Notifications from "./pages/notifications";
 import Memberform from "./pages/memberform";
 import Register from "./pages/register";
-import Settings from "./pages/settings";
+import Admin from"./pages/admin/adminlayout";
+import Admindashboard from "./pages/admin/dashboard";
+import Userdetails from "./pages/admin/userdetails";
+import Adminsettings from "./pages/admin/settings";
+
 
 import "./App.css";
 
@@ -28,7 +32,12 @@ function App() {
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/memberform" element={<Memberform />} />
         <Route path = "/" element={<Register />} />
-        <Route path = "/settings" element={<Settings />} />
+        <Route path="/adminlayout" element={<Admin />}>
+            <Route path="dashboard" element={<Admindashboard />} />
+            <Route path="userdetails" element={<Userdetails />} />
+           <Route path="settings" element={<Adminsettings />} />
+</Route>
+
       </Routes>
     </BrowserRouter>
   );

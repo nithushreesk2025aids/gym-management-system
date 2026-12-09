@@ -1,4 +1,5 @@
-
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
@@ -13,6 +14,7 @@ const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
  const allowedorigins =[
      "http://localhost:5173",
+     "https://gym-management-system-tan-seven.vercel.app"
  ]
  const corsOption = {
     origin  : function(origin, callback){

@@ -55,8 +55,8 @@ function Login() {
       <form className="login-form" onSubmit={formsubmit}>
         <h2>Gym Management System</h2>
         <h3>Owner Login</h3>
-        <input type="email" placeholder="Enter Owner Email." required name="email" onChange={handlechange}/>
-        <input type="password" placeholder="Enter Password." required name="password" onChange={handlechange}/>
+        <input type="email" placeholder="Enter Owner Email" required name="email" onChange={handlechange}/>
+        <input type="password" placeholder="Enter Password" required name="password" onChange={handlechange}/>
         <button type="submit">Login</button>
       </form>
     </div>
